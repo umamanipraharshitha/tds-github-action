@@ -1,12 +1,27 @@
-name: TDS Workflow
+name: Scrape Table Sums with Playwright (24f1000289@ds.study.iitm.ac.in)
 
 on:
+  push:
   workflow_dispatch:
 
 jobs:
-  test:
+  scrape-and-sum:
     runs-on: ubuntu-latest
 
     steps:
-      - name: 24f1000289@ds.study.iitm.ac.in
-        run: echo "Hello World"
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies and Playwright
+        run: |
+          npm init -y
+          npm install playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run Playwright Scraper for 24f1000289@ds.study.iitm.ac.in
+        run: node scrape.js
